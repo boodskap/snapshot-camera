@@ -191,7 +191,7 @@ https://espressif.github.io/arduino-esp32/package_esp32_index.json
 
 **The camera board, first of all.** It may come with a sample program that works as a webcam, so load ours before you use it. No battery may be connected.
 
-1. In Boards Manager, install **esp32 by Espressif** (we used 3.3.13). Push the camera's ribbon in and fit the Wi-Fi antenna.
+1. In Boards Manager, install **esp32 by Espressif** (it compiles with 3.3.13 and 4.0.0). Push the camera's ribbon in and fit the Wi-Fi antenna.
 2. Open `firmware/camera_eye`. Choose board **XIAO_ESP32S3**, PSRAM **OPI PSRAM**, and USB Mode **Hardware CDC and JTAG**. Upload.
 3. Open the Serial Monitor with line ending "New Line" and type `help`. It is set up in [the next section](#the-album), and takes no picture until all of that is done.
 

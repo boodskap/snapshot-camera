@@ -27,11 +27,30 @@
 constexpr uint8_t PIN_ANSWER = D1;                               // to the other board
 constexpr uint32_t ANSWER_SENT_MS = 200, ANSWER_NOT_SENT_MS = 600;  // see camera_switch.h
 
+// These two stand above the first function, because the Arduino IDE declares all functions there.
+struct Picture {
+  uint8_t* data = nullptr;
+  size_t size = 0;
+};
+enum class Sent { kYes, kNoAlbum, kWrongAlbum, kRefused };
+
 void albumlink::sha256(const uint8_t* data, size_t size, uint8_t out[kHashSize]) {
   mbedtls_md(mbedtls_md_info_from_type(MBEDTLS_MD_SHA256), data, size, out);
 }
 void albumlink::hmacSha256(const uint8_t key[kKeySize], const std::string& text, uint8_t out[kHashSize]) {
-  mbedtls_md_hmac(mbedtls_md_info_from_type(MBEDTLS_MD_SHA256), key, kKeySize, reinterpret_cast<const uint8_t*>(text.data()), text.size(), out);
+  // Made from two hashes, as RFC 2104 says: from version 4 on, the ESP32 package has no ready function.
+  constexpr size_t kBlock = 64;
+  static_assert(kKeySize <= kBlock, "a longer key has to be hashed first");
+  std::string inner(kBlock, 0x36), outer(kBlock, 0x5c);
+  for (size_t i = 0; i < kKeySize; i++) {
+    inner[i] ^= key[i];
+    outer[i] ^= key[i];
+  }
+  inner += text;
+  uint8_t half[kHashSize];
+  sha256(reinterpret_cast<const uint8_t*>(inner.data()), inner.size(), half);
+  outer.append(reinterpret_cast<const char*>(half), sizeof(half));
+  sha256(reinterpret_cast<const uint8_t*>(outer.data()), outer.size(), out);
 }
 
 // ---------- Settings, kept on the board ----------
@@ -106,11 +125,6 @@ bool startCamera() {
   return true;
 }
 
-struct Picture {
-  uint8_t* data = nullptr;
-  size_t size = 0;
-};
-
 // Takes one picture and switches the camera off again. The picture stays in memory only.
 bool takePicture(Picture& picture) {
   if (!startCamera()) return false;
@@ -166,8 +180,6 @@ bool waitForWifi(uint32_t startedAt) {
   }
   return true;
 }
-
-enum class Sent { kYes, kNoAlbum, kWrongAlbum, kRefused };
 
 Sent sendPicture(const Picture& picture) {
   uint8_t ip[4];

@@ -1,0 +1,14 @@
+partdown 3
+part "Red light" {
+  bought
+  designation "Red LED, 5 mm, high brightness"
+  mass 0.4 g
+  color "#d23b30"
+  sketch flange_plan on xy(-1 mm) { flange = circle(d: 5.8 mm) }
+  flange = extrude(flange_plan, 1 mm)
+  sketch half on xz { side = path([0, -0.5 mm], line([2.5 mm, -0.5 mm]), line([2.5 mm, 4.9 mm]), arc([0, 7.4 mm], center: [0, 4.9 mm], way: ccw)) }
+  bulb = revolve(half, axis: y)
+  sketch legs_plan on xy(-9 mm) { legs = repeat(rect(0.5 mm, 0.5 mm), at: [[-1.27 mm, 0], [1.27 mm, 0]]) }
+  legs = extrude(legs_plan, 8.2 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

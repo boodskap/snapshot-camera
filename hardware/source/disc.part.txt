@@ -1,0 +1,12 @@
+partdown 3
+part "Clear window" {
+  bought
+  designation "Clear glass or acrylic disc, 22 x 2 mm"
+  mass 2 g
+  color "#cfe6ee"
+  param d = 22 mm in 16..26 mm "Diameter"
+  param t = 2 mm in 1..3 mm "Thickness"
+  sketch plan on xy { outline = circle(d: d) }
+  body = extrude(plan, t)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

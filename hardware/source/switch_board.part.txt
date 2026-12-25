@@ -1,0 +1,16 @@
+partdown 3
+part "Switch board" {
+  bought
+  designation "Perfboard 30 x 20 mm with the AO3401A switch and small parts"
+  mass 5 g
+  color "#3d7a4a"
+  // rough: outline of a hand-wired board
+  sketch plan on xy { outline = rect(30 mm, 20 mm, corner: 1 mm) }
+  board = extrude(plan, 1.6 mm)
+  sketch parts_plan on xy(1.5 mm) {
+    capacitor = rect(11 mm, 5 mm, center: [-6 mm, 5 mm])
+    switch = rect(8 mm, 8 mm, center: [6 mm, -3 mm])
+  }
+  parts = extrude(parts_plan, 5 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,245 @@
+{
+ "model": "model.json",
+ "out": "out",
+ "hide": [
+  "gauge"
+ ],
+ "looks": {
+  "bracket": "blue",
+  "base": "white",
+  "hood": "white",
+  "shade": "white",
+  "tray": "teal",
+  "front": "white",
+  "cradle": "teal",
+  "window": "light",
+  "camera": "pcb",
+  "motion": "cream",
+  "light": "red",
+  "switch_board": "board",
+  "battery": "lipo",
+  "radio": "xiao_radio",
+  "panel": "solar_panel",
+  "spacers": "white",
+  "wire_sleeve": "white",
+  "heat_switch": "black"
+ },
+ "cutaway": {
+  "cut": [
+   "bracket",
+   "base",
+   "tray",
+   "hood",
+   "shade",
+   "wire_sleeve",
+   "front",
+   "cradle",
+   "window",
+   "wall",
+   "spacers"
+  ],
+  "plane": {
+   "axis": "x",
+   "at": -14,
+   "remove": "-"
+  },
+  "view": [
+   -1,
+   -0.45,
+   0.25
+  ],
+  "scene": [
+   {
+    "name": "wall",
+    "box": [
+     130,
+     24,
+     150
+    ],
+    "at": [
+     0,
+     50,
+     -5
+    ],
+    "look": "brick"
+   }
+  ],
+  "labels": {
+   "camera": [
+    "Camera board",
+    "off until something moves"
+   ],
+   "window": [
+    "Clear window",
+    "keeps rain out"
+   ],
+   "panel": [
+    "Solar panel",
+    "charges the battery"
+   ],
+   "battery": [
+    "LiPo battery",
+    "runs it at night"
+   ],
+   "radio": [
+    "XIAO + LoRa radio",
+    "says that something moved"
+   ],
+   "switch_board": [
+    "Switch board",
+    "gives the camera power"
+   ],
+   "bracket": [
+    "Bracket",
+    "screws to the wall"
+   ],
+   "front": [
+    "Camera front",
+    "looks 15 degrees down"
+   ],
+   "wall": [
+    "Wall",
+    "by your gate or door"
+   ]
+  }
+ },
+ "exploded": {
+  "axis": "z",
+  "rows": [
+   "panel",
+   "shade",
+   [
+    "spacers",
+    "wire_sleeve"
+   ],
+   "hood",
+   "radio",
+   "tray",
+   [
+    "battery",
+    "heat_switch"
+   ],
+   "base",
+   "bracket",
+   [
+    "switch_board"
+   ],
+   [
+    "cradle",
+    "motion",
+    "light"
+   ],
+   [
+    "camera"
+   ],
+   [
+    "window"
+   ],
+   "front"
+  ],
+  "view": [
+   0.35,
+   -1,
+   0.3
+  ],
+  "labels": {
+   "panel": [
+    "Solar panel",
+    "on top",
+    "r"
+   ],
+   "shade": [
+    "Sunshade",
+    "printed",
+    "l"
+   ],
+   "spacers": [
+    "Spacers",
+    "an air gap under the panel",
+    "r"
+   ],
+   "hood": [
+    "Hood",
+    "printed",
+    "l"
+   ],
+   "radio": [
+    "XIAO nRF52840 + LoRa",
+    "Wio-SX1262, 865 MHz",
+    "r"
+   ],
+   "tray": [
+    "Tray",
+    "printed",
+    "l"
+   ],
+   "battery": [
+    "LiPo battery",
+    "protected",
+    "l"
+   ],
+   "heat_switch": [
+    "Heat switch",
+    "stops charging when hot",
+    "r"
+   ],
+   "base": [
+    "Base",
+    "printed",
+    "l"
+   ],
+   "bracket": [
+    "Wall bracket",
+    "printed",
+    "r"
+   ],
+   "switch_board": [
+    "Switch board",
+    "turns the camera on and off",
+    "r"
+   ],
+   "cradle": [
+    "Camera cradle",
+    "printed",
+    "l"
+   ],
+   "camera": [
+    "XIAO ESP32S3 Sense",
+    "camera and Wi-Fi",
+    "l"
+   ],
+   "window": [
+    "Clear disc",
+    "22 x 2 mm",
+    "l"
+   ],
+   "motion": [
+    "Motion module",
+    "AM312, infrared",
+    "r"
+   ],
+   "light": [
+    "Red light",
+    "on whenever the camera is",
+    "r"
+   ],
+   "front": [
+    "Camera front",
+    "printed",
+    "r"
+   ]
+  },
+  "shift": {
+   "light": [
+    12,
+    0,
+    0
+   ],
+   "motion": [
+    16,
+    0,
+    0
+   ]
+  }
+ }
+}

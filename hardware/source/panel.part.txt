@@ -1,0 +1,14 @@
+partdown 3
+part "Solar panel" {
+  bought
+  designation "Mini solar panel, 5 V 60 mA, 68 × 37 mm"
+  mass 12 g
+  color "#27406b"
+  // rough: outline only, from the seller's stated size
+  param x = 68 mm in 3..100 mm "Length"
+  param y = 37 mm in 3..100 mm "Width"
+  param z = 3 mm in 1..60 mm "Height"
+  sketch plan on xy { outline = rect(x, y, corner: 0.5 mm) }
+  body = extrude(plan, z)
+  frame foot = place(body.bottom, at: [0, 0])
+}

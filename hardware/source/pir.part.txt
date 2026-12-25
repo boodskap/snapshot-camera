@@ -1,0 +1,16 @@
+partdown 3
+part "Motion module" {
+  bought
+  designation "AM312 mini infrared motion module"
+  mass 2 g
+  color "#f7f7f4"
+  // rough: overall 12 x 25 mm from sellers' pages; the shape of dome, body and pins is a guess
+  param d = 12 mm in 8..16 mm "Dome diameter"
+  sketch body_plan on xy(9 mm) { outline = circle(d: d) }
+  body = extrude(body_plan, 10 mm)
+  sketch half on xz { arc_side = path([0, 19 mm], line([d / 2, 19 mm]), arc([0, 19 mm + d / 2], center: [0, 19 mm], way: ccw)) }
+  dome = revolve(half, axis: y)
+  sketch pins_plan on xy { pins = repeat(rect(0.6 mm, 0.6 mm), at: [[-2.54 mm, 0], [0, 0], [2.54 mm, 0]]) }
+  pins = extrude(pins_plan, 9.5 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

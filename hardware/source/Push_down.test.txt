@@ -1,0 +1,53 @@
+{
+ "title": "Pushed down",
+ "format": "5.158",
+ "target": 2,
+ "body": "bracket",
+ "inputs": [],
+ "partMaterial": "ASA",
+ "madeFor": {
+  "loads": "source=d1in1vmr2166136261;axis=z;parts=32b6x,1,1 4l8vi,1,1 5gjkq,1,0 7w25x,1,1 acm94,1,0 ddtuj,1,0 e6a1n,1,0 f15ex,1,0 gkhcv,1,1 i603r,1,0 jui1l,1,1 ojxsz,1,1 pt04r,1,1 qqin7,1,1 rvfg0,1,0 stak5,1,0 uojy0,5,0;32b6x:contact=-42,42,-15,15 -40,38,17.5,24 -57,0,-47,-27;4l8vi:contact=-42,42,3.1,8.9 -40,38,-34,-16.7 -57,0,-24.6,-14.7;7w25x:contact=-42,42,-22.9,-5.1 -40,38,-24.6,-5.2 -57,0,-44.5,-19;gkhcv:contact=-42,42,-25,-3 -40,38,-28.8,-21.2 -57,0,-38.7,-17;jui1l:contact=-42,42,-32,4 -40,38,-12.5,-1.4 -57,0,-42.9,-16.6;ojxsz:contact=-42,42,-37,37 -40,38,-23,23 -57,0,0,0;pt04r:contact=-42,42,13,25 -40,38,-32.3,-5.1 -57,0,-39.3,-21.2;qqin7:contact=-42,42,-42,42 -40,38,-31,23.7 -57,0,-55,-13.3;qqin7:material=ASA;#=qupilt",
+  "strength": "formed=",
+  "answer": "source=d1in1vmr2166136261;axis=z;solid=35509259;strength=1818222376;up=[0,0,1];asked=3035256755;seconds=54",
+  "edges": "1ohc0nz=x 0~0 -16.4~16.4 middle min0:-3 max0:3,y 0~0 -17.4~17.4 middle min0:-3 max0:3,z 41~41 -5~0 near max:0 max:0|cable hole [0,0,-1] from [-3,-3,-13] to [3,3,0] 0t7z-lpm3-314-@dnoa"
+ },
+ "partBox": [
+  [-42,-40,-57],
+  [42,38,0]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "temperature": "60 °C",
+ "clamps": [
+  {
+   "name": "Wall screws",
+   "faces": [
+    "wall_screws hole [0,1,0] from [-30.4,24,-25.4] to [-25.6,38,-20.6] 0t7z-c520-313-9e1r-vl3v-@0jqb",
+    "wall_screws hole [0,1,0] from [-30.4,24,-48.4] to [-25.6,38,-43.6] 0t7z-lbb2-313-nhz6-oi9a-@gi29",
+    "wall_screws hole [0,1,0] from [25.6,24,-25.4] to [30.4,38,-20.6] 0t7z-nsam-313-oi9a-nhz6-@ep7g",
+    "wall_screws hole [0,1,0] from [25.6,24,-48.4] to [30.4,38,-43.6] 0t7z-em1k-313-vl3v-9e1r-@8xi2"
+   ]
+  },
+  {
+   "name": "Wall",
+   "faces": [
+    "body flat [0,1,0] from [-42,38,-56.5] to [42,38,-0.5] 0t7z-lpm3-98-@nj7j"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "On the case",
+   "faces": [
+    "case_mount hole [0,0,-1] from [-16.4,-17.4,-7] to [-13.6,-14.6,0] 0t7z-f0ke-314-x10l-ll88-@10jj",
+    "case_mount hole [0,0,-1] from [-16.4,14.6,-7] to [-13.6,17.4,0] 0t7z-uky2-314-bbxg-5p57-@zvom",
+    "case_mount hole [0,0,-1] from [13.6,-17.4,-7] to [16.4,-14.6,0] 0t7z-s3sa-314-ll88-x10l-@75vs",
+    "case_mount hole [0,0,-1] from [13.6,14.6,-7] to [16.4,17.4,0] 0t7z-vgla-314-5p57-bbxg-@epp9"
+   ],
+   "through": [0,0,"41 mm"],
+   "force": [0,0,"-100 N"]
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+partdown 3
+part "Standard base" {
+  material "ASA" (density: 1070 kg/m3)
+  color "#ece9e1"
+  made by print(walls: 4, infill: 30)
+  or made by print(walls: 4, infill: 30), material "PETG"
+
+  param length = 74 mm in 74..110 mm "Body length"
+  param width = 46 mm in 46..80 mm "Body width"
+  param cable_d = 6 mm in 3..10 mm "Cable hole diameter"
+  let plug_x = length - 4.5 mm
+  let plug_y = width - 4.5 mm
+  let plug_top = 9.25 mm
+
+  // Flat foot that stands on whatever the product bolts below
+  sketch foot_plan on xy { outline = rect(length, width, corner: 8 mm) }
+  foot = extrude(foot_plan, 2 mm)
+  // Sloped shoulder: sheds rain, and prints without supports
+  sketch slope_low on xy(2 mm) { outline = rect(length, width, corner: 8 mm) }
+  sketch slope_high on xy(4.25 mm) { outline = rect(plug_x, plug_y, corner: 5.75 mm) }
+  shoulder = loft([slope_low, slope_high])
+  // Plug that the hood slides over
+  sketch plug_plan on xy(4.25 mm) { outline = rect(plug_x, plug_y, corner: 5.75 mm) }
+  plug = extrude(plug_plan, plug_top - 4.25 mm)
+
+  // Cable hole, and the channel that takes the cable out from under the battery
+  bore = hole(plug.top, at: [0, 0], d: cable_d)
+  sketch channel_plan on plug.top { run = slot(from: [0, 0], to: [-23 mm, 11.5 mm], width: cable_d) }
+  cable_channel = cut(channel_plan, depth: 5 mm)
+
+  // STANDARD MOUNT: four M2.5 pilots from below, 30 x 32 mm apart
+  mount_pilots = hole(foot.bottom, at: [[-15 mm, 16 mm], [15 mm, 16 mm], [15 mm, -16 mm], [-15 mm, -16 mm]], d: 2.1 mm, depth: 6.5 mm)
+
+  // Pilot holes for the M2.5 screws through the hood
+  front_pilots = hole(plug.front, at: [[-26 mm, 6.75 mm], [26 mm, 6.75 mm]], d: 2.1 mm, depth: 8 mm)
+  back_pilots = hole(plug.back, at: [[-26 mm, 6.75 mm], [26 mm, 6.75 mm]], d: 2.1 mm, depth: 8 mm)
+  // Pilot holes for the M2.5 screws through the tray
+  tray_pilots = hole(plug.top, at: [[-31 mm, 15.5 mm], [31 mm, 15.5 mm], [31 mm, -15.5 mm]], d: 2.1 mm, depth: 7 mm)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(foot.bottom, at: [0, 8 mm])
+}

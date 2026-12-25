@@ -1,0 +1,15 @@
+partdown 3
+part "Sunshade spacer" {
+  material "ASA" (density: 1070 kg/m3)
+  color "#ece9e1"
+  made by print(walls: 4, infill: 100)
+  or made by print(walls: 4, infill: 100), material "PETG"
+  param height = 6 mm in 4..12 mm "Air gap"
+  param bore = 2.8 mm in 2..6 mm "Hole"
+  param d = 8 mm in 6..12 mm "Diameter"
+  sketch plan on xy { ring = circle(d: d) - circle(d: bore) }
+  body = extrude(plan, height)
+  frame foot = place(body.bottom, at: [0, 0])
+  frame print_bed = place(body.bottom, at: [bore / 2 + 1 mm, 0])
+  frame head = place(body.top, at: [0, 0])
+}

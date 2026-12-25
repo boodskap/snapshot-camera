@@ -1,0 +1,34 @@
+partdown 3
+part "Hole gauge" {
+  material "PETG"
+  color "#4f8a96"
+  made by print(walls: 4, infill: 25)
+  or made by print(walls: 4, infill: 25), material "ASA"
+  // Print this first: the module's dome should slide through the right hole without force
+  sketch plan on xy { outline = rect(76 mm, 44 mm, corner: 3 mm) }
+  plate = extrude(plan, 2 mm)
+  sketch holes_plan on plate.top {
+    a = circle(d: 10.5 mm, center: [-27 mm, 8 mm])
+    b = circle(d: 11 mm, center: [-9 mm, 8 mm])
+    c = circle(d: 11.5 mm, center: [9 mm, 8 mm])
+    d = circle(d: 12 mm, center: [27 mm, 8 mm])
+    e = circle(d: 12.5 mm, center: [-27 mm, -13 mm])
+    f = circle(d: 13 mm, center: [-9 mm, -13 mm])
+    g = circle(d: 13.5 mm, center: [9 mm, -13 mm])
+    h = circle(d: 14 mm, center: [27 mm, -13 mm])
+  }
+  holes = cut(holes_plan)
+  sketch names_plan on plate.top {
+    a = text("10.5", height: 3.4 mm, font: bold, at: [-27 mm, 15.6 mm], align: center)
+    b = text("11", height: 3.4 mm, font: bold, at: [-9 mm, 15.6 mm], align: center)
+    c = text("11.5", height: 3.4 mm, font: bold, at: [9 mm, 15.6 mm], align: center)
+    d = text("12", height: 3.4 mm, font: bold, at: [27 mm, 15.6 mm], align: center)
+    e = text("12.5", height: 3.4 mm, font: bold, at: [-27 mm, -5.2 mm], align: center)
+    f = text("13", height: 3.4 mm, font: bold, at: [-9 mm, -5.2 mm], align: center)
+    g = text("13.5", height: 3.4 mm, font: bold, at: [9 mm, -5.2 mm], align: center)
+    h = text("14", height: 3.4 mm, font: bold, at: [27 mm, -5.2 mm], align: center)
+  }
+  names = cut(names_plan, depth: 0.6 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(plate.bottom, at: [0, 0])
+}

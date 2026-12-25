@@ -1,0 +1,36 @@
+partdown 3
+part "Hood" {
+  use base = part("base.part")
+  material "ASA" (density: 1070 kg/m3)
+  color "#ece9e1"
+  made by print(walls: 4, infill: 20)
+  or made by print(walls: 4, infill: 20), material "PETG"
+
+  param top = 41.4 mm in 34..60 mm "Height of the roof above the lid"
+  let wall = 2 mm
+  let low = 3 mm
+
+  // Outer skin
+  sketch skin_plan on xy(low) { outline = rect(base.length, base.width, corner: 8 mm) }
+  skin = extrude(skin_plan, top - low)
+  // Softened roof edge, which also helps the first layer
+  roof_edge = chamfer(edges(skin.top, skin.sides), 1.2 mm)
+  // Room for the electronics
+  sketch room_plan on skin.bottom { outline = rect(base.length - 2 * wall, base.width - 2 * wall, corner: 6 mm) }
+  room = cut(room_plan, depth: top - low - wall)
+  // Bevel that sits over the base's sloped shoulder
+  drip_edge = chamfer(edges(skin.bottom, room.walls), 1.4 mm)
+
+  // Clearance holes for the screws into the base
+  front_holes = hole(skin.front, at: [[-26 mm, 6.75 mm], [26 mm, 6.75 mm]], d: 2.8 mm, depth: 6 mm)
+  back_holes = hole(skin.back, at: [[-26 mm, 6.75 mm], [26 mm, 6.75 mm]], d: 2.8 mm, depth: 6 mm)
+  // Holes for the four sunshade screws
+  shade_holes = hole(skin.top, at: grid(center: [0, 0], count: [2, 2], step: [54 mm, 29 mm]), d: 2.8 mm)
+  // Hole for the panel's wires, sealed with silicone
+  wire_hole = hole(skin.top, at: [0, 0], d: 4 mm)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame posts = place(skin.top, at: grid(center: [0, 0], count: [2, 2], step: [54 mm, 29 mm]))
+  frame wire_seat = place(skin.top, at: [0, 0])
+  frame print_bed = place(skin.top, at: [0, 8 mm])
+}

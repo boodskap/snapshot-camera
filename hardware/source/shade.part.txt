@@ -1,0 +1,27 @@
+partdown 3
+part "Sunshade and panel frame" {
+  use base = part("base.part")
+  material "ASA" (density: 1070 kg/m3)
+  color "#ece9e1"
+  made by print(walls: 4, infill: 30)
+  or made by print(walls: 4, infill: 30), material "PETG"
+  param panel_x = 68 mm in 40..100 mm "Solar panel length"
+  param panel_y = 37 mm in 25..80 mm "Solar panel width"
+  param panel_t = 3 mm in 1..4 mm "Solar panel thickness"
+  let floor_t = 2 mm
+
+  // Tray that shades the hood, with air passing under it
+  sketch plan on xy { outline = rect(base.length, base.width, corner: 8 mm) }
+  tray = extrude(plan, floor_t + panel_t + 0.4 mm)
+  rim_edge = chamfer(edges(tray.top, tray.sides), 0.8 mm)
+  // Recess that the panel is bonded into
+  sketch panel_plan on tray.top { pocket = rect(panel_x + 0.8 mm, panel_y + 0.8 mm) }
+  recess = cut(panel_plan, depth: panel_t + 0.4 mm)
+  // Countersunk screws, hidden under the panel
+  screws = hole(recess.floor, at: grid(center: [0, 0], count: [2, 2], step: [54 mm, 29 mm]), d: 2.8 mm, countersink_d: 5.2 mm)
+  // Way down for the panel's wires
+  wires = hole(recess.floor, at: [0, 0], d: 4 mm)
+  frame seat = place(tray.bottom, at: [0, 0])
+  frame panel_seat = place(recess.floor, at: [0, 0])
+  frame print_bed = place(tray.bottom, at: [0, 10 mm])
+}

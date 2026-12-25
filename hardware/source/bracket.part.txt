@@ -1,0 +1,38 @@
+partdown 3
+part "Wall bracket" {
+  use base = part("base.part")
+  material "ASA" (density: 1070 kg/m3)
+  color "#3f7ea0"
+  made by print(walls: 6, infill: 50)
+  or made by print(walls: 6, infill: 50), material "PETG"
+
+  param wide = 84 mm in 84..100 mm "Width"
+  param thick = 13 mm in 10..16 mm "Shelf thickness"
+  param plate = 14 mm in 8..16 mm "Wall plate thickness"
+  // why: the case's rear mounting screws need room in front of the wall plate
+  param stand_off = 38 mm in 38..50 mm "Case centre to wall"
+  // why: the shelf reaches past the window, to keep rain and high sun off it
+  param reach = 40 mm in 36..50 mm "Shelf in front of the case centre"
+  param drop = 57 mm in 55..70 mm "Wall plate height"
+  let face = stand_off - plate
+
+  // Seen from the side: a shelf under the case and a plate against the wall.
+  // why: printed lying on this side, so the layers run round the corner and it needs no supports
+  sketch side_view on yz(-wide / 2) {
+    outline = polygon([[-reach, -thick], [face, -thick], [face, -drop], [stand_off, -drop], [stand_off, 0], [-reach, 0]], corner: [1.5 mm, 5 mm, 1 mm, 0.5 mm, 0.5 mm, 1.5 mm])
+  }
+  body = extrude(side_view, wide)
+
+  // Standard mount: M2.5 x 12 screws come up into the case
+  case_mount = hole(body.bottom.near([0, 0, -thick]), at: [[-15 mm, 16 mm], [15 mm, 16 mm], [15 mm, -16 mm], [-15 mm, -16 mm]], d: 2.8 mm, counterbore_d: 5.8 mm, counterbore_depth: thick - 7 mm)
+  // The wires go up into the case
+  cable = hole(body.top, at: [0, 0], d: 6 mm)
+  // Pilot holes for the camera front's four M2.5 x 14 screws
+  front_pilots = hole(body.bottom.near([0, 0, -thick]), at: [[-37.75 mm, 14 mm], [37.75 mm, 14 mm], [37.75 mm, -14 mm], [-37.75 mm, -14 mm]], d: 2.1 mm, depth: 7.5 mm)
+  // Four wall screws, hidden behind the camera front
+  wall_screws = hole(body.front.near([0, face, -30 mm]), at: [[-28 mm, -23 mm], [28 mm, -23 mm], [-28 mm, -46 mm], [28 mm, -46 mm]], d: 4.8 mm)
+
+  frame case_seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame board_seat = place(origin: [0, face, -37 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(body.left, at: [0, -6 mm])
+}

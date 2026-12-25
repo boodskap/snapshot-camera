@@ -1,0 +1,42 @@
+partdown 3
+part "Electronics tray" {
+  use base = part("base.part")
+  material "ASA" (density: 1070 kg/m3)
+  color "#5f9ea8"
+  made by print(walls: 3, infill: 40)
+  or made by print(walls: 3, infill: 40), material "PETG"
+  param cell_x = 35 mm in 25..45 mm "Battery length"
+  param cell_y = 30 mm in 20..31 mm "Battery width"
+  param bay = 6.5 mm in 5..9 mm "Height of the battery bay"
+  let low = base.plug_top
+  let deck = 1.6 mm
+
+  // Deck that keeps the boards' sharp legs away from the battery
+  sketch deck_plan on xy(low + bay) { outline = rect(base.length - 5.4 mm, base.width - 5.4 mm, corner: 5 mm) }
+  deck_plate = extrude(deck_plan, deck)
+  // Walls beside the battery
+  sketch wall_plan on deck_plate.bottom {
+    a = rect(cell_x, 1.6 mm, center: [0, cell_y / 2 + 1.4 mm])
+    b = rect(cell_x, 1.6 mm, center: [0, -cell_y / 2 - 1.4 mm])
+  }
+  cell_walls = extrude(wall_plan, bay)
+  // Feet that stand on the base
+  sketch feet_plan on deck_plate.bottom { feet = repeat(circle(d: 6.4 mm), at: [[-31 mm, 15.5 mm], [31 mm, 15.5 mm], [31 mm, -15.5 mm], [-31 mm, -15.5 mm]]) }
+  feet = extrude(feet_plan, bay)
+  // Three screws into the base
+  screws = hole(deck_plate.top, at: [[-31 mm, 15.5 mm], [31 mm, 15.5 mm], [31 mm, -15.5 mm]], d: 2.8 mm)
+  // Openings for the wires
+  sketch openings_plan on deck_plate.top {
+    a = rect(7 mm, 7 mm, center: [-22 mm, 14 mm], corner: 1.5 mm)
+    b = rect(7 mm, 5 mm, center: [23 mm, 15 mm], corner: 1.5 mm)
+  }
+  openings = cut(openings_plan)
+  // Slots for the cable ties that hold the boards
+  sketch ties_plan on deck_plate.top {
+    ties = repeat(rect(3.4 mm, 1.8 mm), at: [[-13 mm, 11.5 mm], [-13 mm, -20.3 mm], [22 mm, 10.6 mm], [22 mm, -10.6 mm]])
+  }
+  ties = cut(ties_plan)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame deck_top = place(deck_plate.top, at: [0, 0])
+  frame print_bed = place(deck_plate.top, at: [5 mm, 0])
+}

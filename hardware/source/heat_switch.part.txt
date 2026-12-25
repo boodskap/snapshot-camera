@@ -1,0 +1,14 @@
+partdown 3
+part "Battery heat switch" {
+  bought
+  designation "KSD9700 thermal switch, 40 °C, normally closed"
+  mass 2 g
+  color "#d8d2c0"
+  // rough: outline only, from the seller's stated size
+  param x = 7.7 mm in 3..100 mm "Length"
+  param y = 21 mm in 3..100 mm "Width"
+  param z = 4 mm in 1..60 mm "Height"
+  sketch plan on xy { outline = rect(x, y, corner: 1 mm) }
+  body = extrude(plan, z)
+  frame foot = place(body.bottom, at: [0, 0])
+}

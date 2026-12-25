@@ -1,0 +1,76 @@
+partdown 3
+part "Camera front" {
+  use bracket = part("bracket.part")
+  material "ASA" (density: 1070 kg/m3)
+  color "#ece9e1"
+  made by print(walls: 4, infill: 30)
+  or made by print(walls: 4, infill: 30), material "PETG"
+
+  param lean = 15 deg in 0..25 deg "Looks down by"
+  param window_d = 22.4 mm in 18..26 mm "Recess for the clear disc"
+  param window_t = 2 mm in 1..3 mm "Thickness of the clear disc"
+  // rough: sellers call the module 12 mm across but do not draw its dome. Print the gauge, and set the hole that fits.
+  param dome_hole = 12.5 mm in 9..16 mm "Hole for the motion module"
+  let side = 8.5 mm
+  let wall = 3 mm
+  let top = -bracket.thick - 0.3 mm
+  let low = -55 mm
+  let front_top = -31 mm
+  let tall = top - low
+  let front_low = front_top + tall * tan(lean)
+  let back = bracket.face - 0.3 mm
+  // Where things are on the front, from its middle: right, up
+  let lens = [-14 mm, 6 mm]
+  let motion_at = [19 mm, 2 mm]
+  let light_at = [6 mm, 14 mm]
+
+  // Seen from the side: open at the top, under the shelf, and at the back, against the wall plate
+  sketch side_view on yz(-bracket.wide / 2) {
+    outline = polygon([[front_top, top], [front_low, low], [back, low], [back, top - 6 mm], [back - 6 mm, top]], corner: [0, 1.5 mm, 0, 0, 0])
+  }
+  body = extrude(side_view, bracket.wide)
+  // Room inside. The thick sides hold the long screws
+  sketch room_view on yz(-bracket.wide / 2 + side) {
+    room = polygon([[front_top + wall / cos(lean) - 10 mm * tan(lean), top + 10 mm], [front_low + wall / cos(lean) - wall * tan(lean), low + wall], [back + 10 mm, low + wall], [back + 10 mm, top + 10 mm]])
+  }
+  room = cut(room_view, depth: bracket.wide - 2 * side, from: 0 mm - bracket.wide + 2 * side)
+
+  // The leaning front, seen from outside: x to the right, y up
+  frame outside = place(origin: [0, (front_top + front_low) / 2, (top + low) / 2], z: [0, -cos(lean), -sin(lean)], x: [1, 0, 0])
+
+  // Opening for the camera, wide enough for lenses of up to 120 degrees, and a seat behind it for the clear disc
+  sketch view_plan on outside { opening = circle(d: window_d - 4.4 mm, center: lens) }
+  view_opening = cut(view_plan, depth: 4 mm)
+  sketch disc_plan on outside { disc = circle(d: window_d, center: lens) }
+  disc_seat = cut(disc_plan, depth: 4 mm, from: wall - window_t)
+
+  // Tube that keeps the motion module straight, with a gap for its wires and a drop of glue
+  sketch tube_plan on outside { tube = circle(d: dome_hole + 3.6 mm, center: motion_at) }
+  tube = extrude(tube_plan, wall + 6.4 mm, down: true)
+  sketch gap_plan on outside { gap = rect(dome_hole + 8 mm, 4 mm, center: motion_at) }
+  glue_gap = cut(gap_plan, depth: 6 mm, from: wall + 2.4 mm)
+  sketch dome_plan on outside { dome = circle(d: dome_hole, center: motion_at) }
+  dome_opening = cut(dome_plan, depth: wall + 8 mm)
+  // The red light, a 5 mm LED pushed in from behind
+  sketch light_plan on outside { light = circle(d: 5.2 mm, center: light_at) }
+  light_opening = cut(light_plan, depth: wall + 1 mm)
+
+  // Four posts for the camera's cradle. Their height puts the lens just behind the disc
+  let post_at = [[lens[0] - 14.5 mm, lens[1] + 3 mm], [lens[0] + 14.5 mm, lens[1] + 3 mm], [lens[0] - 14.5 mm, lens[1] - 14 mm], [lens[0] + 14.5 mm, lens[1] - 14 mm]]
+  sketch post_plan on outside { posts = repeat(circle(d: 6.4 mm), at: post_at) }
+  posts = extrude(post_plan, 18.75 mm, down: true)
+  sketch pilot_plan on outside { pilots = repeat(circle(d: 2.1 mm), at: post_at) }
+  pilots = cut(pilot_plan, depth: 10 mm, from: 11.5 mm)
+
+  // Four M2.5 x 14 screws go up through the sides into the shelf
+  screws = hole(body.bottom, at: [[-37.75 mm, 14 mm], [37.75 mm, 14 mm], [37.75 mm, -14 mm], [-37.75 mm, -14 mm]], d: 2.8 mm, counterbore_d: 5.4 mm, counterbore_depth: tall - 7.7 mm)
+  // Lets out damp
+  drain = hole(body.bottom, at: [0, 6 mm], d: 3 mm)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame cradle_seat = place(origin: [lens[0], (front_top + front_low) / 2 + 18.75 mm * cos(lean) - lens[1] * sin(lean), (top + low) / 2 + 18.75 mm * sin(lean) + lens[1] * cos(lean)], z: [0, -cos(lean), -sin(lean)], x: [1, 0, 0])
+  frame disc_at = place(origin: [lens[0], (front_top + front_low) / 2 + 3 mm * cos(lean) - lens[1] * sin(lean), (top + low) / 2 + 3 mm * sin(lean) + lens[1] * cos(lean)], z: [0, -cos(lean), -sin(lean)], x: [1, 0, 0])
+  frame motion_seat = place(origin: [motion_at[0], (front_top + front_low) / 2 + 20 mm * cos(lean) - motion_at[1] * sin(lean), (top + low) / 2 + 20 mm * sin(lean) + motion_at[1] * cos(lean)], z: [0, -cos(lean), -sin(lean)], x: [1, 0, 0])
+  frame light_seat = place(origin: [light_at[0], (front_top + front_low) / 2 + 3 mm * cos(lean) - light_at[1] * sin(lean), (top + low) / 2 + 3 mm * sin(lean) + light_at[1] * cos(lean)], z: [0, -cos(lean), -sin(lean)], x: [1, 0, 0])
+  frame print_bed = place(body.sides.near([0, (front_top + front_low) / 2, (top + low) / 2]), at: [0, 0])
+}

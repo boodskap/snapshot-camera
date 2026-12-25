@@ -1,0 +1,27 @@
+partdown 3
+part "Camera board" {
+  bought
+  designation "Seeed XIAO ESP32S3 Sense, with its camera and Wi-Fi antenna"
+  mass 7 g
+  color "#2b3a4a"
+  // rough: the main outlines, measured in Seeed's 3D model. The lens is at [0, 0], the USB socket is up
+  sketch main_plan on xy { outline = rect(17.8 mm, 21 mm, center: [0, -7.05 mm], corner: 2 mm) }
+  main_board = extrude(main_plan, 1.25 mm)
+  sketch usb_plan on xy(1.2 mm) { usb = rect(9 mm, 7.3 mm, center: [0, 1.3 mm], corner: 0.8 mm) }
+  usb = extrude(usb_plan, 3.2 mm)
+  sketch chip_plan on xy(1.2 mm) { chip = rect(13 mm, 10.6 mm, center: [0, -8.4 mm]) }
+  chip = extrude(chip_plan, 3 mm)
+  sketch top_plan on xy(4.2 mm) { top_board = rect(17.8 mm, 14.7 mm, center: [0, -10.4 mm], corner: 2 mm) }
+  top_board = extrude(top_plan, 1.3 mm)
+  sketch slot_plan on xy(5.4 mm) { slot_box = rect(12 mm, 11 mm, center: [0, -2 mm]) }
+  card_slot = extrude(slot_plan, 2.6 mm)
+  sketch plug_plan on xy(5.4 mm) { plug = rect(16 mm, 4.6 mm, center: [0, -14.4 mm]) }
+  ribbon_plug = extrude(plug_plan, 2 mm)
+  sketch module_plan on xy(7.9 mm) { module = rect(8 mm, 8 mm) }
+  camera_module = extrude(module_plan, 2.4 mm)
+  sketch barrel_plan on xy(10.2 mm) { barrel = circle(d: 7.85 mm) }
+  barrel = extrude(barrel_plan, 1.9 mm)
+  sketch lens_plan on xy(12 mm) { lens = circle(d: 5.8 mm) - circle(d: 1.5 mm) }
+  lens = extrude(lens_plan, 1.95 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

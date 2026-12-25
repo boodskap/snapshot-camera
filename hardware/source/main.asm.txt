@@ -1,0 +1,47 @@
+partdown 3
+assembly "Snapshot camera" {
+  use bracket = part("bracket.part")
+  use base = part("base.part")
+  use tray = part("tray.part")
+  use hood = part("hood.part")
+  use shade = part("shade.part")
+  use spacers = part("spacer.part", copies: 4)
+  use wire_sleeve = part("spacer.part", bore: 4 mm)
+  use battery = part("battery.part")
+  use heat_switch = part("heat_switch.part")
+  use radio = part("radio.part")
+  use panel = part("panel.part")
+  use front = part("front.part")
+  use cradle = part("cradle.part")
+  use camera = part("camera.part")
+  use window = part("disc.part")
+  use motion = part("pir.part")
+  use light = part("light.part")
+  use switch_board = part("switch_board.part")
+  use gauge = part("gauge.part")
+
+  // Shared solar housing with the always-on board
+  joint base_on = fixed(bracket.case_seat, base.home, same_way: true)
+  joint tray_on = fixed(base.home, tray.home, same_way: true)
+  joint hood_on = fixed(base.home, hood.home, same_way: true)
+  joint spacers_on = fixed(hood.posts, spacers.foot)
+  joint sleeve_on = fixed(hood.wire_seat, wire_sleeve.foot)
+  joint shade_on = fixed(wire_sleeve.head, shade.seat)
+  joint panel_on = fixed(shade.panel_seat, panel.foot)
+  joint battery_in = fixed(base.home, battery.foot, offset_a: place(origin: [0, 0, 9.75 mm], z: [0, 0, 1]))
+  joint switch_in = fixed(base.home, heat_switch.foot, offset_a: place(origin: [21.9 mm, 0, 9.75 mm], z: [0, 0, 1]))
+  joint radio_in = fixed(base.home, radio.foot, offset_a: place(origin: [21.5 mm, 0, 17.35 mm], z: [0, 0, 1]))
+
+  // The camera below it
+  joint front_on = fixed(bracket.case_seat, front.home, same_way: true)
+  joint window_in = fixed(front.disc_at, window.foot, same_way: true)
+  joint cradle_on = fixed(front.cradle_seat, cradle.seat, same_way: true)
+  joint camera_in = fixed(cradle.board_at, camera.foot, same_way: true)
+  joint motion_in = fixed(front.motion_seat, motion.foot, same_way: true)
+  joint light_in = fixed(front.light_seat, light.foot, same_way: true)
+  joint switch_board_on = fixed(bracket.board_seat, switch_board.foot, same_way: true)
+
+  // Print this one first. It stands beside, for show
+  frame beside = place(origin: [100 mm, 0, -57 mm], z: [0, 0, 1])
+  joint gauge_at = fixed(beside, gauge.foot, same_way: true)
+}

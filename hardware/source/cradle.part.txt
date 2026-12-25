@@ -1,0 +1,32 @@
+partdown 3
+part "Camera cradle" {
+  use front = part("front.part")
+  material "ASA" (density: 1070 kg/m3)
+  color "#5f9ea8"
+  made by print(walls: 4, infill: 40)
+  or made by print(walls: 4, infill: 40), material "PETG"
+  let thick = 2.5 mm
+  // The board: 17.8 x 21 mm, with the lens 3.45 mm below its USB end. From Seeed's 3D model
+  let board_mid = -7.05 mm
+
+  // Plate behind the board, with a window for the battery wires. The lens is at [0, 0]
+  sketch plan on xy {
+    outline = rect(36 mm, 26 mm, center: [0, -6.5 mm], corner: 3 mm)
+    window = rect(9 mm, 13 mm, center: [0, board_mid], corner: 1 mm)
+    ties = repeat(rect(2 mm, 3.4 mm), at: [[-11.9 mm, -11.5 mm], [11.9 mm, -11.5 mm]])
+    shape = outline - window - ties
+  }
+  plate = extrude(plan, thick, down: true)
+  // Rim that keeps the board in place, open at the sides for the wires
+  sketch rim_plan on xy {
+    ring = rect(21.4 mm, 24.6 mm, center: [0, board_mid]) - rect(18.3 mm, 21.5 mm, center: [0, board_mid])
+    gaps = rect(30 mm, 11 mm, center: [0, board_mid]) + rect(12 mm, 8 mm, center: [0, 5 mm])
+    rim = ring - gaps
+  }
+  rim = extrude(rim_plan, 2 mm)
+  screws = hole(plate.end, at: [[-14.5 mm, -3 mm], [14.5 mm, -3 mm], [-14.5 mm, 14 mm], [14.5 mm, 14 mm]], d: 2.8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // 1 mm of foam tape lies under the board
+  frame board_at = place(origin: [0, 0, 1 mm], z: [0, 0, 1])
+  frame print_bed = place(plate.end, at: [15 mm, 6 mm])
+}

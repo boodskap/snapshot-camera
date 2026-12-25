@@ -39,7 +39,7 @@ flowchart LR
 
 ## Contents
 
-[How it fits together](#how-it-fits-together) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Circuit board](#circuit-board) · [Loading the programs](#loading-the-programs) · [The album](#the-album) · [Assembly](#assembly) · [Where to put it](#where-to-put-it) · [Settings and readings](#settings-and-readings) · [LoRaWAN](#using-a-lorawan-gateway) · [Battery](#battery-life) · [Privacy and security](#privacy-and-security) · [Limits](#limits-and-cautions) · [To make this a product](#to-make-this-a-product)
+[How it fits together](#how-it-fits-together) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Circuit board](#circuit-board) · [Loading the programs](#loading-the-programs) · [The album](#the-album) · [Assembly](#assembly) · [Where to put it](#where-to-put-it) · [Settings and readings](#settings-and-readings) · [LoRaWAN](#using-a-lorawan-gateway) · [Battery](#battery-life) · [Privacy and security](#privacy-and-security) · [Limits](#limits-and-cautions) · [Packaging](#packaging) · [To make this a product](#to-make-this-a-product)
 
 ## How it fits together
 
@@ -348,6 +348,12 @@ What does not, and you should know:
 - **Water.** It is meant to shed rain but is not sealed against a hose or standing water. If mist shows behind the window, open it and dry it.
 - **Radio rules.** The home link uses 865.4 MHz, in India's licence-exempt 865 to 868 MHz band, and Wi-Fi uses 2.4 GHz. Other countries have other rules.
 
+## Packaging
+
+![The open box from above, with the snapshot camera and its parts in their thermocol pockets](docs/images/packaging_open.png)
+
+A snug cardboard box, 195 x 165 x 160 mm inside, with pockets cut from flat thermocol (EPS) sheets. [`packaging`](packaging) has the cutting files, full-size paper patterns and a packing guide, with notes on sending the battery. It is a design: nothing has been cut or drop-tested yet.
+
 ## To make this a product
 
 This design is free to take and improve. What we would do next:
@@ -396,6 +402,7 @@ This design is free to take and improve. What we would do next:
 | [`hardware`](hardware) | STL, 3MF and STEP files, the source of the 3D model, and the circuit board in `pcb` |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
+| [`packaging`](packaging) | Cardboard box and thermocol insert: cutting files, paper patterns and the packing guide |
 
 ## License
 

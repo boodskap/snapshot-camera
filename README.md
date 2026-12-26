@@ -159,6 +159,8 @@ The board replaces the wiring above, apart from the red light, which stays at th
 > [!IMPORTANT]
 > This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
 
+**Try its shape on paper first.** Print the [paper template](hardware/pcb/fabrication/snapshot_camera_paper_template.pdf) on A4 at 100 % ("Actual size"), check its rulers, stick it on card, cut it out and lay it in the printed case. It shows the outline, the screw holes and the height, not the circuit.
+
 It is 52 × 40 mm and lies on the tray in the solar case, so the switch board in the lower housing goes away. Against the hand wiring it adds protection for a reversed battery, and it uses ceramic capacitors (two of 47 µF) in place of each 100 µF one.
 
 - **Files**, in [`hardware/pcb`](hardware/pcb): the KiCad 9 project, a STEP model, and in `fabrication` the [Gerber files](hardware/pcb/fabrication/snapshot_camera_gerbers.zip), [schematic](hardware/pcb/fabrication/snapshot_camera_schematic.pdf), [assembly drawing](hardware/pcb/fabrication/snapshot_camera_assembly_drawing.pdf), parts list and placement list.

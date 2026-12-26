@@ -202,7 +202,7 @@ https://espressif.github.io/arduino-esp32/package_esp32_index.json
    ```sh
    python3 -c "import secrets; print(', '.join('0x%02X' % b for b in secrets.token_bytes(16)))"
    ```
-3. Open `firmware/snapshot_camera`, choose **Seeed XIAO nRF52840**, and upload. If the port does not appear, press the reset button twice quickly.
+3. Open `firmware/snapshot_camera`, choose **Seeed XIAO nRF52840**, and upload. If the port does not appear, press the reset button twice quickly. Do that too when the solar panel is plugged in: to save power the sensor turns its USB part off in the sun, and looks for a computer only every ten minutes. Or unplug the panel first.
 
 A green light on the XIAO blinks once when it starts. Five red blinks mean that the radio was not found.
 

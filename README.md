@@ -4,6 +4,10 @@ A small solar camera for your own gate or front door, that you can print and bui
 
 ![The snapshot camera: a solar case on a blue shelf, and below it a housing with a round window, a red light and a white motion dome](docs/images/hero.png)
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 > [!IMPORTANT]
 > **Before you hang it up, think of the people it will see.**
 > - **Tell everybody who may be seen**, such as family, guests, staff and delivery people, and put a notice where they see it before the camera sees them.
@@ -148,9 +152,7 @@ The camera board's BAT− pad and the motion module's − go to GND.
 
 ## Circuit board
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [at the top of this page](#snapshot-camera).
 
 The board replaces the wiring above, apart from the red light, which stays at the camera board. The radio boards are the same bought ones, and the program does not change.
 
